@@ -1,0 +1,30 @@
+{
+  "name": "ai-company-research-assistant",
+  "version": "1.0.0",
+  "description": "A JavaScript CLI that turns company profile data into AI-generated research briefs.",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "author": "Yuvraj Singh",
+  "bin": {
+    "company-brief": "./src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "demo": "node src/cli.js \"Ramp\" --mock --provider template",
+    "demo:batch": "node src/cli.js --file examples/companies.csv --mock --provider template",
+    "test": "node --test"
+  },
+  "keywords": [
+    "ai",
+    "company-research",
+    "rapidapi",
+    "openai",
+    "developer-tools",
+    "automation"
+  ],
+  "dependencies": {},
+  "engines": {
+    "node": ">=20"
+  }
+}

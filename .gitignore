@@ -1,0 +1,7 @@
+node_modules/
+.env
+briefs/*.md
+briefs/*.json
+!briefs/.gitkeep
+.DS_Store
+npm-debug.log*

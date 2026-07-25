@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wise — Research Brief</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #152018;
+      --muted: #5a675e;
+      --paper: #eef3ef;
+      --panel: rgba(255, 255, 255, 0.55);
+      --line: rgba(21, 32, 24, 0.12);
+      --accent: #1f6f5b;
+      --accent-soft: #d7efe6;
+      --warn: #8a5a12;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Figtree", sans-serif;
+      background:
+        radial-gradient(1200px 600px at 10% -10%, #d9ebe3 0%, transparent 55%),
+        radial-gradient(900px 500px at 100% 0%, #dfe8f2 0%, transparent 50%),
+        linear-gradient(180deg, #f4f7f5 0%, var(--paper) 100%);
+      padding: 2rem 1.25rem 3rem;
+    }
+
+    .wrap {
+      width: min(860px, 100%);
+      margin: 0 auto;
+      padding: 2.5rem 2.75rem 3rem;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 60px rgba(21, 32, 24, 0.08);
+    }
+
+    .hero {
+      animation: rise 0.7s ease both;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .logo-wrap {
+      flex: 0 0 auto;
+    }
+
+    .logo {
+      display: block;
+      width: 4.75rem;
+      height: 4.75rem;
+      object-fit: contain;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 0.65rem;
+    }
+
+    .logo-fallback {
+      display: grid;
+      place-items: center;
+      width: 4.75rem;
+      height: 4.75rem;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: "Fraunces", serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+    }
+
+    .hero-copy {
+      min-width: 0;
+    }
+
+    .eyebrow {
+      display: block;
+      margin: 0 0 0.5rem;
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Fraunces", serif;
+      font-size: clamp(2.4rem, 7vw, 3.75rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .lede {
+      margin: 1.75rem 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--line);
+      animation: rise 0.7s ease 0.12s both;
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .meta-label {
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .meta-value {
+      color: var(--ink);
+      font-size: 0.95rem;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .grade {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    section {
+      padding: 1.75rem 0 0;
+      border-top: 1px solid var(--line);
+      animation: rise 0.75s ease both;
+    }
+
+    section:nth-child(1) { animation-delay: 0.18s; }
+    section:nth-child(2) { animation-delay: 0.26s; }
+    section:nth-child(3) { animation-delay: 0.34s; }
+    section:nth-child(4) { animation-delay: 0.42s; }
+    section:nth-child(5) { animation-delay: 0.5s; }
+    section:nth-child(6) { animation-delay: 0.58s; }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-family: "Fraunces", serif;
+      font-size: 1.3rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    p, li {
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    p { margin: 0; }
+
+    ul {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+
+    ul:not(.tags) > li + li { margin-top: 0.55rem; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tags li {
+      margin: 0;
+      padding: 0.5rem 0.9rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.8);
+      font-size: 0.88rem;
+      line-height: 1.3;
+    }
+
+    .next {
+      padding: 1.35rem 1.5rem;
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent-soft), rgba(255,255,255,0.85));
+    }
+
+    .next h2 {
+      margin-bottom: 0.75rem;
+      color: var(--accent);
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.85rem;
+      animation: rise 0.7s ease 0.66s both;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 1rem 0.75rem 2rem; }
+      .wrap { padding: 1.75rem 1.35rem 2rem; }
+      .hero-top { align-items: flex-start; }
+      .meta { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="logo-wrap"><img class="logo" src="https://logo.clearbit.com/wise.com" alt="Wise logo" width="76" height="76" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" /><div class="logo-fallback" style="display:none" aria-hidden="true">W</div></div>
+        <div class="hero-copy">
+          <p class="eyebrow">Company research brief</p>
+          <h1>Wise</h1>
+        </div>
+      </div>
+      <p class="lede">Wise is a London-based fintech offering low-cost, fast international money transfers and multi-currency accounts. It serves ex-pats, freelancers, and travelers with a borderless account and features like automated ID verification, in-app support, and transfer ETA estimates. Established in 2011, the company has scaled to 5,001–10,000 employees and reports holding over £2 billion in current deposits.</p>
+    </header>
+
+    <div class="meta"><div class="meta-item"><span class="meta-label">Completeness</span><span class="meta-value">85/100 · <span class="grade">strong</span></span></div><div class="meta-item"><span class="meta-label">Location</span><span class="meta-value">London, England, United Kingdom, Europe</span></div><div class="meta-item"><span class="meta-label">Size</span><span class="meta-value">5001-10000</span></div><div class="meta-item"><span class="meta-label">Website</span><span class="meta-value"><a href="https://wise.com" target="_blank" rel="noreferrer">wise.com</a></span></div><div class="meta-item"><span class="meta-label">Funding</span><span class="meta-value">Not available</span></div></div>
+
+    <div class="grid">
+      <section>
+        <h2>Industries</h2>
+        <ul class="tags"><li>Banking</li><li>Cloud Computing</li><li>Finance</li><li>Financial Services</li><li>FinTech</li><li>Mobile</li><li>Payments</li><li>Personal Finance</li><li>Software</li></ul>
+      </section>
+
+      <section>
+        <h2>Useful signals</h2>
+        <ul><li>Large scale (5,001–10,000 employees)</li><li>Core product: international transfers and multi-currency accounts</li><li>Borderless account with over £2B in deposits</li><li>Automated ID verification and in-app support</li><li>Transparent transfer ETA estimates</li><li>HQ in London; established in 2011</li></ul>
+      </section>
+
+      <section>
+        <h2>Buyer / market context</h2>
+        <p>Operates across Banking/FinTech/Payments, addressing cross-border money movement for individuals working or living internationally. Buyers prioritize low cost, speed, and transparency for international transfers and account features.</p>
+      </section>
+
+      <section>
+        <h2>Data gaps</h2>
+        <ul><li>Funding data (amounts, rounds, or listing status)</li><li>Founded year not populated in the structured field (confirm 2011)</li><li>Pricing and fee structure (including FX spread)</li><li>Customer mix (consumer vs. business) and primary segments</li><li>Geographic coverage for sending/receiving and regulatory footprint</li><li>Date recency of the £2B deposits figure</li></ul>
+      </section>
+
+      <section>
+        <h2>Questions to verify</h2>
+        <ul><li>Can we confirm the company was founded in 2011 by Kristo Kaarmann and Taavet Hinrikus?</li><li>Is the £2B deposits figure current, and what is the latest reported amount?</li><li>Do they offer business accounts in addition to individual accounts?</li><li>What are the typical fees and FX spread for transfers and account usage?</li><li>Which countries and currencies are supported for sending and receiving?</li><li>Is there publicly available funding or capital markets information?</li></ul>
+      </section>
+
+      <section class="next">
+        <h2>Suggested next step</h2>
+        <p>Review https://wise.com to verify product scope, pricing, and account types; capture current figures and update the funding and founded-year fields accordingly.</p>
+      </section>
+    </div>
+
+    <footer>Generated for first-pass research. Verify before outreach or decisions.</footer>
+  </main>
+</body>
+</html>
